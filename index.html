@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrected Python Lab Codes</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#5d687b;--line:#dce2eb;--bg:#f4f6fa;--blue:#2457a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{background:#17365d;color:white;padding:30px 18px}header .wrap,main{max-width:1000px;margin:auto}
+h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#e3ebf7}
+main{padding:22px 16px 50px}.tools{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.experiment{background:white;border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+h2{font-size:18px;margin:0}.copy{border:0;background:var(--blue);color:white;padding:9px 13px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap}
+pre{margin:0;padding:16px;overflow:auto;background:#f8f9fc;font:13px/1.55 Consolas,Monaco,monospace}
+code{white-space:pre}.note{color:var(--muted);font-size:14px;margin:10px 2px}
+@media(max-width:560px){.heading{align-items:flex-start;flex-direction:column}.copy{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Corrected Python Lab Codes</h1>
+<p>All 15 experiments · 16 programs · Search and copy individual code listings</p><p style="margin-top:14px"><a href="Corrected_Python_Lab_Manual_Codes.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#17365d;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700">Open / Download Corrected PDF</a></p></div></header>
+<main>
+<div class="tools"><input id="search" type="search" placeholder="Search experiments..." aria-label="Search experiments"></div>
+<p class="note">Use the Copy code button for an individual program. Check your exam rules before using external websites or reference material.</p>
+
+    <section class="experiment" id="exp-1" data-search="experiment 1(a): display name, name length, and age after one year">
+      <div class="heading">
+        <h2>Experiment 1(a): Display name, name length, and age after one year</h2>
+        <button class="copy" type="button" onclick="copyCode('code-1', this)">Copy code</button>
+      </div>
+      <pre><code id="code-1"># Experiment 1(a)
+name = input(&quot;Enter your name: &quot;)
+print(&quot;Your name is:&quot;, name)
+print(&quot;Length of your name:&quot;, len(name))
+
+try:
+    age = int(input(&quot;Enter your current age in years: &quot;))
+    if age &lt; 0:
+        print(&quot;Age cannot be negative.&quot;)
+    else:
+        print(&quot;Your age after 1 year will be:&quot;, age + 1)
+except ValueError:
+    print(&quot;Please enter a valid whole number for age.&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-2" data-search="experiment 1(b): arithmetic operations using type conversion">
+      <div class="heading">
+        <h2>Experiment 1(b): Arithmetic operations using type conversion</h2>
+        <button class="copy" type="button" onclick="copyCode('code-2', this)">Copy code</button>
+      </div>
+      <pre><code id="code-2"># Experiment 1(b)
+try:
+    a = float(input(&quot;Enter first number: &quot;))
+    b = float(input(&quot;Enter second number: &quot;))
+
+    print(&quot;Addition:&quot;, a + b)
+    print(&quot;Subtraction:&quot;, a - b)
+    print(&quot;Multiplication:&quot;, a * b)
+
+    if b != 0:
+        print(&quot;Division:&quot;, a / b)
+    else:
+        print(&quot;Division: Cannot divide by zero&quot;)
+except ValueError:
+    print(&quot;Please enter valid numbers.&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-3" data-search="experiment 2: lists, tuples, and dictionaries">
+      <div class="heading">
+        <h2>Experiment 2: Lists, tuples, and dictionaries</h2>
+        <button class="copy" type="button" onclick="copyCode('code-3', this)">Copy code</button>
+      </div>
+      <pre><code id="code-3"># Experiment 2
+
+# List example (mutable)
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+fruits.append(&quot;date&quot;)
+print(&quot;List:&quot;, fruits)
+
+# Tuple example (immutable)
+coordinates = (10, 20)
+print(&quot;Tuple:&quot;, coordinates)
+
+# Dictionary example (key-value pairs)
+student = {
+    &quot;name&quot;: &quot;Alice&quot;,
+    &quot;usn&quot;: &quot;1AB12CS001&quot;,
+    &quot;marks&quot;: [78, 85, 92]
+}
+print(&quot;Dictionary:&quot;, student)
+
+# Access, update, add, and remove dictionary items
+print(&quot;Student name:&quot;, student[&quot;name&quot;])
+student[&quot;department&quot;] = &quot;Computer Science&quot;
+student[&quot;marks&quot;][0] = 80
+student.pop(&quot;usn&quot;)
+print(&quot;Updated dictionary:&quot;, student)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-4" data-search="experiment 3: factorial and binomial coefficient (ncr)">
+      <div class="heading">
+        <h2>Experiment 3: Factorial and binomial coefficient (nCr)</h2>
+        <button class="copy" type="button" onclick="copyCode('code-4', this)">Copy code</button>
+      </div>
+      <pre><code id="code-4"># Experiment 3
+
+def factorial(n):
+    if n &lt; 0:
+        raise ValueError(&quot;Factorial is not defined for negative numbers.&quot;)
+
+    result = 1
+    for number in range(2, n + 1):
+        result *= number
+    return result
+
+
+def nCr(n, r):
+    if n &lt; 0 or r &lt; 0 or r &gt; n:
+        raise ValueError(&quot;Require n &gt;= 0 and 0 &lt;= r &lt;= n.&quot;)
+
+    return factorial(n) // (factorial(r) * factorial(n - r))
+
+
+try:
+    n = int(input(&quot;Enter N: &quot;))
+    r = int(input(&quot;Enter R: &quot;))
+    print(f&quot;{n}C{r} =&quot;, nCr(n, r))
+except ValueError as error:
+    print(&quot;Invalid input:&quot;, error)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-5" data-search="experiment 4: check palindrome and count digit occurrences">
+      <div class="heading">
+        <h2>Experiment 4: Check palindrome and count digit occurrences</h2>
+        <button class="copy" type="button" onclick="copyCode('code-5', this)">Copy code</button>
+      </div>
+      <pre><code id="code-5"># Experiment 4
+number = input(&quot;Enter a non-negative whole number: &quot;).strip()
+
+if not number.isdigit():
+    print(&quot;Please enter digits only.&quot;)
+else:
+    reversed_number = number[::-1]
+
+    if number == reversed_number:
+        print(&quot;The number is a palindrome&quot;)
+    else:
+        print(&quot;The number is not a palindrome&quot;)
+
+    digit_counts = {}
+    for digit in number:
+        digit_counts[digit] = digit_counts.get(digit, 0) + 1
+
+    print(&quot;Digit occurrences:&quot;)
+    for digit, count in sorted(digit_counts.items()):
+        print(digit, &quot;:&quot;, count)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-6" data-search="experiment 5: student details, total marks, and percentage">
+      <div class="heading">
+        <h2>Experiment 5: Student details, total marks, and percentage</h2>
+        <button class="copy" type="button" onclick="copyCode('code-6', this)">Copy code</button>
+      </div>
+      <pre><code id="code-6"># Experiment 5
+name = input(&quot;Enter student name: &quot;).strip()
+usn = input(&quot;Enter USN: &quot;).strip()
+
+marks = []
+for subject in range(1, 4):
+    while True:
+        try:
+            mark = float(input(f&quot;Enter marks for subject {subject} (0-100): &quot;))
+            if 0 &lt;= mark &lt;= 100:
+                marks.append(mark)
+                break
+            print(&quot;Marks must be between 0 and 100.&quot;)
+        except ValueError:
+            print(&quot;Please enter a valid number.&quot;)
+
+total = sum(marks)
+percentage = total / 3  # Three subjects, each out of 100
+
+print(&quot;\nStudent Details:&quot;)
+print(&quot;Name:&quot;, name)
+print(&quot;USN:&quot;, usn)
+print(&quot;Marks:&quot;, marks)
+print(&quot;Total:&quot;, total, &quot;/ 300&quot;)
+print(f&quot;Percentage: {percentage:.2f}%&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-7" data-search="experiment 6: recursion, nested functions, map, filter, and lambda">
+      <div class="heading">
+        <h2>Experiment 6: Recursion, nested functions, map, filter, and lambda</h2>
+        <button class="copy" type="button" onclick="copyCode('code-7', this)">Copy code</button>
+      </div>
+      <pre><code id="code-7"># Experiment 6
+
+def recursive_sum_squares(numbers):
+    if not numbers:
+        return 0
+
+    first, *remaining = numbers
+    square = first ** 2 if first % 2 == 0 else 0
+    return square + recursive_sum_squares(remaining)
+
+
+def nested_sum_squares(numbers):
+    def square(value):
+        return value ** 2
+
+    even_numbers = list(filter(lambda value: value % 2 == 0, numbers))
+    squared_numbers = list(map(square, even_numbers))
+    return sum(squared_numbers)
+
+
+try:
+    numbers = list(map(
+        int,
+        input(&quot;Enter integers separated by spaces: &quot;).split()
+    ))
+    print(&quot;Recursive result:&quot;, recursive_sum_squares(numbers))
+    print(&quot;Nested/map/filter result:&quot;, nested_sum_squares(numbers))
+except ValueError:
+    print(&quot;Please enter integers separated by spaces.&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-8" data-search="experiment 7: employee class and salary update by department">
+      <div class="heading">
+        <h2>Experiment 7: Employee class and salary update by department</h2>
+        <button class="copy" type="button" onclick="copyCode('code-8', this)">Copy code</button>
+      </div>
+      <pre><code id="code-8"># Experiment 7
+
+class Employee:
+    def __init__(self, name, employee_id, department, salary):
+        self.name = name
+        self.employee_id = employee_id
+        self.department = department
+        self.salary = salary
+
+    def update_salary(self, percentage):
+        self.salary *= (1 + percentage / 100)
+
+
+employees = [
+    Employee(&quot;Alice&quot;, &quot;E001&quot;, &quot;HR&quot;, 50000),
+    Employee(&quot;Bob&quot;, &quot;E002&quot;, &quot;IT&quot;, 60000),
+    Employee(&quot;Charlie&quot;, &quot;E003&quot;, &quot;IT&quot;, 55000)
+]
+
+department = input(&quot;Enter department to update salary for: &quot;).strip()
+try:
+    percentage = float(input(&quot;Enter percent increase: &quot;))
+    if percentage &lt; 0:
+        print(&quot;Percentage cannot be negative.&quot;)
+    else:
+        matched = False
+        for employee in employees:
+            if employee.department.casefold() == department.casefold():
+                employee.update_salary(percentage)
+                matched = True
+
+        if not matched:
+            print(&quot;No employees found in that department.&quot;)
+
+        print(&quot;\nUpdated Employee Details:&quot;)
+        for employee in employees:
+            print(
+                employee.name,
+                employee.employee_id,
+                employee.department,
+                f&quot;{employee.salary:.2f}&quot;
+            )
+except ValueError:
+    print(&quot;Please enter a valid percentage.&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-9" data-search="experiment 8: display first n lines and count word frequency">
+      <div class="heading">
+        <h2>Experiment 8: Display first N lines and count word frequency</h2>
+        <button class="copy" type="button" onclick="copyCode('code-9', this)">Copy code</button>
+      </div>
+      <pre><code id="code-9"># Experiment 8
+import re
+
+filename = input(&quot;Enter filename: &quot;).strip()
+
+try:
+    n = int(input(&quot;Enter N (number of lines to display): &quot;))
+    if n &lt; 0:
+        raise ValueError(&quot;N cannot be negative.&quot;)
+
+    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as file:
+        lines = file.readlines()
+
+    print(f&quot;\nFirst {n} lines:&quot;)
+    for line in lines[:n]:
+        print(line, end=&quot;&quot;)
+
+    word = input(&quot;\nEnter word to count frequency: &quot;).strip()
+    if not word:
+        print(&quot;Please enter a word.&quot;)
+    else:
+        content = &quot;&quot;.join(lines).casefold()
+        words = re.findall(r&quot;\b[\w&#x27;]+\b&quot;, content)
+        count = sum(1 for item in words if item == word.casefold())
+        print(f&quot;Occurrences of &#x27;{word}&#x27;:&quot;, count)
+
+except FileNotFoundError:
+    print(&quot;File not found. Check the filename and try again.&quot;)
+except ValueError as error:
+    print(&quot;Invalid input:&quot;, error)
+except OSError as error:
+    print(&quot;File error:&quot;, error)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-10" data-search="experiment 9: basic functionalities of the math module">
+      <div class="heading">
+        <h2>Experiment 9: Basic functionalities of the math module</h2>
+        <button class="copy" type="button" onclick="copyCode('code-10', this)">Copy code</button>
+      </div>
+      <pre><code id="code-10"># Experiment 9
+import math
+
+try:
+    x = float(input(&quot;Enter a non-negative number: &quot;))
+
+    if x &lt; 0:
+        print(&quot;Square root is not defined for a negative number.&quot;)
+    else:
+        print(&quot;Square root:&quot;, math.sqrt(x))
+
+    print(&quot;Power (x^3):&quot;, math.pow(x, 3))
+    print(&quot;Sine (x radians):&quot;, math.sin(x))
+
+    if x &gt; 0:
+        print(&quot;Natural logarithm:&quot;, math.log(x))
+    else:
+        print(&quot;Natural logarithm is defined only for positive numbers.&quot;)
+
+except ValueError:
+    print(&quot;Please enter a valid number.&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-11" data-search="experiment 10: email validation using regular expressions">
+      <div class="heading">
+        <h2>Experiment 10: Email validation using regular expressions</h2>
+        <button class="copy" type="button" onclick="copyCode('code-11', this)">Copy code</button>
+      </div>
+      <pre><code id="code-11"># Experiment 10
+import re
+
+email = input(&quot;Enter email: &quot;).strip()
+
+pattern = r&quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$&quot;
+
+if re.fullmatch(pattern, email):
+    print(&quot;Valid email&quot;)
+else:
+    print(&quot;Invalid email&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-12" data-search="experiment 11: backup a folder into a zip file">
+      <div class="heading">
+        <h2>Experiment 11: Backup a folder into a ZIP file</h2>
+        <button class="copy" type="button" onclick="copyCode('code-12', this)">Copy code</button>
+      </div>
+      <pre><code id="code-12"># Experiment 11
+import os
+import zipfile
+
+folder = input(&quot;Enter folder name to back up: &quot;).strip()
+folder_path = os.path.abspath(folder)
+
+if not os.path.isdir(folder_path):
+    print(&quot;The specified folder does not exist.&quot;)
+else:
+    zip_name = os.path.basename(os.path.normpath(folder_path)) + &quot;.zip&quot;
+    zip_path = os.path.abspath(zip_name)
+
+    try:
+        with zipfile.ZipFile(
+            zip_path, &quot;w&quot;, compression=zipfile.ZIP_DEFLATED
+        ) as archive:
+            for root, directories, files in os.walk(folder_path):
+                # Do not include the output archive if it is inside the folder.
+                directories[:] = [
+                    directory for directory in directories
+                    if os.path.abspath(os.path.join(root, directory)) != zip_path
+                ]
+                for filename in files:
+                    file_path = os.path.join(root, filename)
+                    if os.path.abspath(file_path) != zip_path:
+                        archive.write(
+                            file_path,
+                            arcname=os.path.relpath(file_path, folder_path)
+                        )
+
+        print(&quot;Backup created:&quot;, zip_path)
+    except OSError as error:
+        print(&quot;Backup failed:&quot;, error)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-13" data-search="experiment 12: create a gui using tkinter">
+      <div class="heading">
+        <h2>Experiment 12: Create a GUI using Tkinter</h2>
+        <button class="copy" type="button" onclick="copyCode('code-13', this)">Copy code</button>
+      </div>
+      <pre><code id="code-13"># Experiment 12
+import tkinter as tk
+
+def greet():
+    name = name_entry.get().strip()
+    if name:
+        result_label.config(text=f&quot;Hello, {name}!&quot;)
+    else:
+        result_label.config(text=&quot;Please enter your name.&quot;)
+
+root = tk.Tk()
+root.title(&quot;Simple Greeting App&quot;)
+root.geometry(&quot;320x180&quot;)
+
+tk.Label(root, text=&quot;Enter your name:&quot;).pack(pady=8)
+
+name_entry = tk.Entry(root, width=30)
+name_entry.pack(pady=4)
+
+tk.Button(root, text=&quot;Greet&quot;, command=greet).pack(pady=8)
+
+result_label = tk.Label(root, text=&quot;&quot;)
+result_label.pack(pady=4)
+
+root.mainloop()</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-14" data-search="experiment 13: student information submission using python cgi">
+      <div class="heading">
+        <h2>Experiment 13: Student information submission using Python CGI</h2>
+        <button class="copy" type="button" onclick="copyCode('code-14', this)">Copy code</button>
+      </div>
+      <pre><code id="code-14">#!/usr/bin/env python3
+# Experiment 13
+# Run this script through a CGI-enabled web server.
+# Uses urllib.parse instead of the removed cgi module (Python 3.13+).
+
+import os
+import sys
+from html import escape
+from urllib.parse import parse_qs
+
+def read_form_data():
+    method = os.environ.get(&quot;REQUEST_METHOD&quot;, &quot;GET&quot;).upper()
+
+    if method == &quot;POST&quot;:
+        try:
+            length = int(os.environ.get(&quot;CONTENT_LENGTH&quot;, &quot;0&quot;))
+        except ValueError:
+            length = 0
+        raw_data = sys.stdin.read(length)
+    else:
+        raw_data = os.environ.get(&quot;QUERY_STRING&quot;, &quot;&quot;)
+
+    return parse_qs(raw_data, keep_blank_values=True)
+
+form = read_form_data()
+name = form.get(&quot;name&quot;, [&quot;&quot;])[0].strip()
+grade = form.get(&quot;grade&quot;, [&quot;&quot;])[0].strip()
+
+print(&quot;Content-Type: text/html; charset=utf-8&quot;)
+print()
+print(&quot;&lt;!DOCTYPE html&gt;&quot;)
+print(&quot;&lt;html&gt;&lt;head&gt;&lt;title&gt;Student Result&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&quot;)
+
+if name and grade:
+    safe_name = escape(name)
+    safe_grade = escape(grade)
+    print(f&quot;&lt;h2&gt;Hello {safe_name}, you have scored {safe_grade}.&lt;/h2&gt;&quot;)
+
+    if grade.upper() == &quot;A&quot;:
+        print(&quot;&lt;p&gt;Excellent work!&lt;/p&gt;&quot;)
+    else:
+        print(&quot;&lt;p&gt;Keep improving!&lt;/p&gt;&quot;)
+else:
+    print(&quot;&lt;p&gt;Please submit both name and grade.&lt;/p&gt;&quot;)
+
+print(&quot;&lt;/body&gt;&lt;/html&gt;&quot;)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-15" data-search="experiment 14: create a pandas dataframe from a numpy array">
+      <div class="heading">
+        <h2>Experiment 14: Create a pandas DataFrame from a NumPy array</h2>
+        <button class="copy" type="button" onclick="copyCode('code-15', this)">Copy code</button>
+      </div>
+      <pre><code id="code-15"># Experiment 14
+import numpy as np
+import pandas as pd
+
+array = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+dataframe = pd.DataFrame(
+    array,
+    columns=[&quot;Col1&quot;, &quot;Col2&quot;, &quot;Col3&quot;]
+)
+
+print(dataframe)</code></pre>
+    </section>
+
+    <section class="experiment" id="exp-16" data-search="experiment 15: draw bar and scatter plots using matplotlib">
+      <div class="heading">
+        <h2>Experiment 15: Draw bar and scatter plots using Matplotlib</h2>
+        <button class="copy" type="button" onclick="copyCode('code-16', this)">Copy code</button>
+      </div>
+      <pre><code id="code-16"># Experiment 15
+import matplotlib.pyplot as plt
+
+# Bar plot
+categories = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]
+values = [10, 20, 15]
+
+plt.figure(figsize=(6, 4))
+plt.bar(categories, values)
+plt.title(&quot;Bar Plot Example&quot;)
+plt.xlabel(&quot;Category&quot;)
+plt.ylabel(&quot;Value&quot;)
+plt.tight_layout()
+plt.show()
+
+# Scatter plot
+x_values = [1, 2, 3, 4, 5]
+y_values = [2, 4, 1, 3, 5]
+
+plt.figure(figsize=(6, 4))
+plt.scatter(x_values, y_values)
+plt.title(&quot;Scatter Plot Example&quot;)
+plt.xlabel(&quot;X&quot;)
+plt.ylabel(&quot;Y&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+    </section>
+</main>
+<script>
+function copyCode(id, button){
+  const text = document.getElementById(id).innerText;
+  const done = () => { const old=button.textContent; button.textContent='Copied!'; setTimeout(()=>button.textContent=old,1400); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  } else { fallbackCopy(text,done); }
+}
+function fallbackCopy(text,done){
+  const area=document.createElement('textarea'); area.value=text;
+  area.style.position='fixed'; area.style.opacity='0'; document.body.appendChild(area);
+  area.select(); try{document.execCommand('copy');done();}catch(e){alert('Copy failed. Please select the code manually.');}
+  area.remove();
+}
+document.getElementById('search').addEventListener('input', function(){
+  const q=this.value.toLowerCase();
+  document.querySelectorAll('.experiment').forEach(el=>{
+    el.style.display=el.dataset.search.includes(q) || el.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body></html>
